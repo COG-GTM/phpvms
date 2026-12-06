@@ -45,10 +45,6 @@ class AircraftUtilizationChart extends Widget
             ->selectRaw('aircraft_id, SUM(flight_time) as total_minutes')
             ->groupBy('aircraft_id')
             ->orderByDesc('total_minutes')
-            // Equal totals keep the aircraft_id order the GROUP BY produced before the
-            // pireps date indexes existed; without it, which tie makes the cut is
-            // up to the query plan.
-            ->orderBy('aircraft_id')
             ->limit(15)
             ->get();
 
